@@ -1,34 +1,17 @@
 //! Reverse proxy built on Pingora that forwards traffic to an upstream and
 //! mirrors every request (metadata + capped body) to a Kafka topic.
-//
-// RUST NOTE: comments that start with `//!` document the *enclosing* item (here,
-// the whole crate). `///` documents the item that follows it. Both show up in
-// `cargo doc`. Plain `//` comments, like this one, are just for readers.
 
-// `mod foo;` tells the compiler "there is a module called `foo`; load it from
-// `src/foo.rs`". Without these lines the other files would not be compiled.
-// Modules are private by default, which is fine: only this crate uses them.
 mod config;
 mod event;
 mod kafka;
 mod proxy;
 
-// `use` brings a name into scope so we can write `Arc` instead of
-// `std::sync::Arc` everywhere. `std` is Rust's standard library.
 use std::sync::Arc;
-
-// A "prelude" is a module that re-exports the names you'll almost always need.
-// `*` (a glob import) pulls in all of them: `Server`, `http_proxy_service`, etc.
 use pingora::prelude::*;
-
-// These come from our own modules declared above.
 use config::Config;
 use kafka::KafkaSink;
 use proxy::Proxy;
 
-// `main` is the program's entry point. It returns `()` ("unit", i.e. nothing).
-// Note this is a normal (synchronous) function: Pingora starts and manages its
-// own async runtime internally, so we don't need `#[tokio::main]` here.
 fn main() {
     // Load .env from the current directory if present. Real environment
     // variables take precedence over values in the file.
