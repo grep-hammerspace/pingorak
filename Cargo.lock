@@ -1206,6 +1206,7 @@ dependencies = [
  "bytes",
  "dotenvy",
  "env_logger",
+ "httparse",
  "log",
  "pingora",
  "rdkafka",
