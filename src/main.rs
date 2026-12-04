@@ -68,7 +68,59 @@ struct KafkaSink {
     dropped: AtomicU64,
 }
 
-impl KafkaSink {
+impl KafkaSink {help: view all installed commands with `cargo --list`
+help: find a package to install `rin` with `cargo search cargo-rin`
+asad@basalt:~/Projects/personal/rust/pingorak$ cargo run
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+     Running `target/debug/pingora-kafka-proxy`
+[2026-12-04T12:56:06Z INFO  pingora_core::server::bootstrap_services] Bootstrap starting
+[2026-12-04T12:56:06Z INFO  pingora_core::server::bootstrap_services] Bootstrap done
+[2026-12-04T12:56:06Z INFO  pingora_kafka_proxy] listening on 0.0.0.0:6188, mirroring to kafka topic proxy.requests
+[2026-12-04T12:56:06Z INFO  pingora_core::server] Server starting
+[2026-12-04T12:56:06Z INFO  pingora_core::server] Starting services in dependency order: ["Pingora HTTP Proxy Service"]
+[2026-12-04T12:56:06Z INFO  pingora_core::server] Starting service: Pingora HTTP Proxy Service
+[2026-12-04T12:56:09Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:10Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:11Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:12Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:13Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:14Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:15Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:16Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:17Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:18Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:19Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+^C[2026-12-04T12:56:20Z INFO  pingora_core::server] SIGINT received, exiting
+[2026-12-04T12:56:20Z INFO  pingora_core::server] Waiting for runtimes to exit!
+[2026-12-04T12:56:20Z INFO  pingora_core::server] Waiting for service runtime Pingora HTTP Proxy Service to exit
+[2026-12-04T12:56:20Z INFO  pingora_core::server] Service runtime Pingora HTTP Proxy Service exited after 86.354µs
+[2026-12-04T12:56:20Z INFO  pingora_core::server] All runtimes exited, exiting nowhelp: view all installed commands with `cargo --list`
+help: find a package to install `rin` with `cargo search cargo-rin`
+asad@basalt:~/Projects/personal/rust/pingorak$ cargo run
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+     Running `target/debug/pingora-kafka-proxy`
+[2026-12-04T12:56:06Z INFO  pingora_core::server::bootstrap_services] Bootstrap starting
+[2026-12-04T12:56:06Z INFO  pingora_core::server::bootstrap_services] Bootstrap done
+[2026-12-04T12:56:06Z INFO  pingora_kafka_proxy] listening on 0.0.0.0:6188, mirroring to kafka topic proxy.requests
+[2026-12-04T12:56:06Z INFO  pingora_core::server] Server starting
+[2026-12-04T12:56:06Z INFO  pingora_core::server] Starting services in dependency order: ["Pingora HTTP Proxy Service"]
+[2026-12-04T12:56:06Z INFO  pingora_core::server] Starting service: Pingora HTTP Proxy Service
+[2026-12-04T12:56:09Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:10Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:11Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:12Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:13Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:14Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:15Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:16Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:17Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:18Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+[2026-12-04T12:56:19Z ERROR pingora_proxy] Fail to proxy: Upstream ConnectRefused context: Fail to connect to addr: 127.0.0.1:8080, scheme: HTTP, sni: 127.0.0.1 cause:  context: Fail to connect to 127.0.0.1:8080 cause: Connection refused (os error 111), status: 502, tries: 1, retry: false, POST /hello, Host: localhost:6188
+^C[2026-12-04T12:56:20Z INFO  pingora_core::server] SIGINT received, exiting
+[2026-12-04T12:56:20Z INFO  pingora_core::server] Waiting for runtimes to exit!
+[2026-12-04T12:56:20Z INFO  pingora_core::server] Waiting for service runtime Pingora HTTP Proxy Service to exit
+[2026-12-04T12:56:20Z INFO  pingora_core::server] Service runtime Pingora HTTP Proxy Service exited after 86.354µs
+[2026-12-04T12:56:20Z INFO  pingora_core::server] All runtimes exited, exiting now
     fn new(brokers: &str, topic: &str) -> Result<Self, KafkaError> {
         let producer: ThreadedProducer<DeliveryLogger> = ClientConfig::new()
             .set("bootstrap.servers", brokers)
@@ -267,6 +319,11 @@ fn main() {
     let max_body_capture: usize = env_or("MAX_BODY_CAPTURE_BYTES", "65536")
         .parse()
         .expect("MAX_BODY_CAPTURE_BYTES");
+    // Pingora's default is a single worker thread per service.
+    let threads: usize = match std::env::var("PROXY_THREADS") {
+        Ok(v) => v.parse().expect("PROXY_THREADS"),
+        Err(_) => std::thread::available_parallelism().map_or(1, |n| n.get()),
+    };
 
     let kafka = Arc::new(KafkaSink::new(&brokers, &topic).expect("create kafka producer"));
 
@@ -283,9 +340,10 @@ fn main() {
 
     let mut service = http_proxy_service(&server.configuration, proxy);
     service.add_tcp(&listen);
+    service.threads = Some(threads);
     server.add_service(service);
 
-    log::info!("listening on {listen}, mirroring to kafka topic {topic}");
+    log::info!("listening on {listen} ({threads} threads), mirroring to kafka topic {topic}");
     // Never returns; the process exits on shutdown. ThreadedProducer flushes
     // what it can on drop, but events still queued at SIGKILL are lost.
     server.run_forever();
