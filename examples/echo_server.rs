@@ -30,6 +30,7 @@ async fn main() -> io::Result<()> {
 
     loop {
         let (stream, peer) = listener.accept().await?;
+        stream.set_nodelay(true)?;
         tokio::spawn(async move {
             if let Err(e) = serve(stream).await {
                 eprintln!("{peer}: {e}");
@@ -158,11 +159,14 @@ async fn serve(mut stream: TcpStream) -> io::Result<()> {
             json.len(),
             if keep_alive { "" } else { "Connection: close\r\n" },
         );
-        stream.write_all(response_head.as_bytes()).await?;
+        // One write for head + body: two small writes trigger Nagle's algorithm
+        // plus delayed ACK, which stalls every response by ~40ms.
+        let mut response = response_head.into_bytes();
         // HEAD responses must not include a body.
         if head.method != "HEAD" {
-            stream.write_all(&json).await?;
+            response.extend_from_slice(&json);
         }
+        stream.write_all(&response).await?;
 
         if !keep_alive {
             let _ = stream.shutdown().await;

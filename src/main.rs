@@ -38,9 +38,13 @@ fn main() {
 
     let mut service = http_proxy_service(&server.configuration, proxy);
     service.add_tcp(&cfg.listen);
+    service.threads = Some(cfg.threads);
     server.add_service(service);
 
-    log::info!("listening on {}, mirroring to kafka topic {}", cfg.listen, cfg.kafka_topic);
+    log::info!(
+        "listening on {} with {} threads, mirroring to kafka topic {}",
+        cfg.listen, cfg.threads, cfg.kafka_topic
+    );
     // Never returns. Events still queued in the producer at SIGKILL are lost.
     server.run_forever();
 }

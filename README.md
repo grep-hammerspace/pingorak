@@ -59,6 +59,52 @@ cargo run --release                    # listens on 0.0.0.0:6188
 ./load.sh 30 4 50                      # load test: 30s, 4 workers x 50 connections
 ```
 
+## Benchmarking
+
+`bench.sh` measures the proxy with [oha](https://github.com/hatoo/oha)
+(`cargo install oha`). It starts its own release-build echo server and proxy on
+ports 18080 and 16188, pins each to separate CPU cores, and compares three
+setups at each body size:
+
+| Setup | Path | Shows |
+|---|---|---|
+| `direct` | oha → echo server | the baseline |
+| `proxy` | oha → proxy → echo server | the proxy's cost; `kafka_msgs` should equal `requests` |
+| `proxy-nokafka` | same, with the Kafka container stopped | that Kafka being down doesn't slow requests |
+
+```bash
+./bench.sh                     # 20s per run, 100 connections
+./bench.sh 60s 200             # longer, more connections
+RATE=20000 ./bench.sh          # fixed rate: compare latency, not throughput
+BODIES="0 1048576" ./bench.sh  # empty and 1 MiB bodies
+```
+
+### Load from another machine
+
+Running oha on a second machine keeps it from competing with the proxy for
+CPU, and gives the proxy 6 cores instead of 4. The proxy and echo server still
+run on this machine; only oha runs on the other one, over ssh.
+
+1. On the load machine, install oha and make sure this machine can ssh to it
+   with a key (no password prompt): `ssh-copy-id user@loadhost`.
+2. Allow incoming connections on ports 18080 and 16188 on this machine if a
+   firewall is on (e.g. `sudo ufw allow from 192.168.1.0/24 to any port 16188,18080 proto tcp`).
+3. Run:
+
+   ```bash
+   LOAD_HOST=user@loadhost ./bench.sh 30s 200
+   ```
+
+The script finds this machine's address from the ssh connection. If that
+comes out as a Tailscale address (`100.x`), set `TARGET_IP` to the LAN address
+instead. Use wired ethernet on both machines: Wi-Fi caps throughput and makes
+latency numbers noisy. At 1 Gbit/s, large bodies hit the network limit first
+(a 64 KiB body each way caps out around 1,800 req/s).
+
+Results go to `bench-results/<timestamp>/`: `summary.txt`, the full oha JSON
+for every run, and the proxy's log. The script stops the `kafka` container for
+the last setup and starts it again when it finishes, even if interrupted.
+
 ## Configuration
 
 Settings come from environment variables. A `.env` file in the working
@@ -74,6 +120,7 @@ directory is loaded too, but real environment variables take precedence.
 | `KAFKA_BROKERS` | `localhost:9092` | Kafka bootstrap servers |
 | `KAFKA_TOPIC` | `proxy.requests` | Topic events are written to |
 | `MAX_BODY_CAPTURE_BYTES` | `65536` | Request-body bytes captured per event |
+| `PROXY_THREADS` | number of CPU cores | Pingora worker threads (Pingora's own default is 1) |
 | `RUST_LOG` | unset | Log level (`info`, `debug`, ...) |
 
 ## Notes

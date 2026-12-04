@@ -9,6 +9,7 @@ pub struct Config {
     pub kafka_brokers: String,
     pub kafka_topic: String,
     pub max_body_capture: usize,
+    pub threads: usize,
 }
 
 impl Config {
@@ -29,6 +30,11 @@ impl Config {
             max_body_capture: env_or("MAX_BODY_CAPTURE_BYTES", "65536")
                 .parse()
                 .expect("MAX_BODY_CAPTURE_BYTES"),
+            // Pingora's own default is 1 worker thread; use every core instead.
+            threads: match std::env::var("PROXY_THREADS") {
+                Ok(v) => v.parse().expect("PROXY_THREADS"),
+                Err(_) => std::thread::available_parallelism().map_or(1, |n| n.get()),
+            },
         }
     }
 }
