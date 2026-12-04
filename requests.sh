@@ -14,5 +14,5 @@ while true; do
     -H 'Content-Type: application/json' \
     -d "{\"msg\":\"test body\",\"n\":$i}"
   echo
-  sleep 1
+  sleep 1000000000000
 done
