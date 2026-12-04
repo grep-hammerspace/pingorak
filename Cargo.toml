@@ -1,22 +1,31 @@
+# Cargo.toml is the project manifest: name, Rust edition, and dependencies
+# ("crates"). Cargo downloads them from crates.io; exact resolved versions are
+# pinned in Cargo.lock.
+
 [package]
 name = "pingora-kafka-proxy"
 version = "0.1.0"
+# The language edition (a set of syntax/lint rules), not the compiler version.
 edition = "2021"
 
+# Version "1" means "any 1.x.y" (semver-compatible). `features` turns on
+# optional parts of a crate, which keeps compile times and binaries smaller.
 [dependencies]
-pingora = { version = "0.9", features = ["proxy", "lb"] }
-async-trait = "0.1"
-bytes = "1"
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
-rdkafka = { version = "0.40", features = ["cmake-build"] }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
-base64 = "0.22"
-log = "0.4"
-env_logger = "0.11"
-dotenvy = "0.15"
+pingora = { version = "0.9", features = ["proxy", "lb"] } # the proxy framework (Cloudflare)
+async-trait = "0.1"   # lets traits have async methods (needed by ProxyHttp)
+bytes = "1"           # Bytes / BytesMut byte buffers
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] } # async runtime
+rdkafka = { version = "0.40", features = ["cmake-build"] } # Kafka client; builds librdkafka from source with cmake
+serde = { version = "1", features = ["derive"] } # #[derive(Serialize)]
+serde_json = "1"      # serde -> JSON
+base64 = "0.22"       # encode captured bodies
+log = "0.4"           # logging macros (log::info!, log::warn!, ...)
+env_logger = "0.11"   # prints `log` output, filtered by RUST_LOG
+dotenvy = "0.15"      # loads .env into environment variables
 
+# Only for examples, tests and benches; not compiled into the main binary.
 [dev-dependencies]
 # Used by examples/echo_server.rs
 httparse = "1"
+# Adds extra tokio features on top of the ones above (Cargo merges them).
 tokio = { version = "1", features = ["net", "io-util"] }
