@@ -89,7 +89,7 @@ impl KafkaSink {
         // calls can be chained, and a final call creates the real object.
         let producer: ThreadedProducer<DeliveryLogger> = ClientConfig::new()
             .set("bootstrap.servers", brokers)
-            .set("client.id", "pingora-kafka-proe43b298dc367xy")
+            .set("client.id", "pingora-kafka-proxy")
             // Throughput / durability trade-offs: tune for your cluster.
             .set("compression.type", "lz4")
             .set("linger.ms", "5")          // wait up to 5ms to fill a batch
