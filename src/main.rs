@@ -252,6 +252,9 @@ fn env_or(key: &str, default: &str) -> String {
 }
 
 fn main() {
+    // Load .env from the current directory if present. Real environment
+    // variables take precedence over values in the file.
+    let _ = dotenvy::dotenv();
     env_logger::init();
 
     let listen = env_or("LISTEN_ADDR", "0.0.0.0:6188");
